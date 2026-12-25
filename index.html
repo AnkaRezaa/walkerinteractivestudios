@@ -46,16 +46,19 @@
                 <p>Punya ide tapi belum tahu harus mulai dari mana? Kami bantu wujudkan versi pertamanya dalam bentuk website, otomasi, atau game yang bisa kamu coba.</p>
                 <div class="actions">
                     <a class="btn" href="brief.html">Mulai proyek <span>&#8599;</span></a>
-                    <button id="play"><span>&#9654;</span> Video studio</button>
+                    <button id="play" aria-controls="reel" aria-expanded="false"><span>&#9654;</span> Video studio</button>
                 </div>
             </div>
             <div class="baseline label"><a href="#services">&darr; &nbsp; Gulir ke bawah</a><span>Jakarta, ID &nbsp; / &nbsp; Est. 2026</span></div>
         </div>
     </section>
-    <dialog id="reel" aria-label="Video studio">
-        <button class="modal-close" aria-label="Tutup video">&times;</button>
-        <video controls playsinline muted preload="none" src="STORAGE/BUATKAN_AKU_VIDIO_TENTANG_PENG.mp4"></video>
-    </dialog>
+    <div id="reel" role="region" aria-labelledby="reel-title" hidden>
+        <div class="reel-heading">
+            <h2 class="label" id="reel-title"><i></i> Video studio</h2>
+            <button type="button" aria-label="Tutup video">Tutup <span aria-hidden="true">&times;</span></button>
+        </div>
+        <video width="1280" height="720" controls playsinline muted preload="none" src="STORAGE/BUATKAN_AKU_VIDIO_TENTANG_PENG.mp4"></video>
+    </div>
     <div class="ticker" aria-hidden="true"><div>Web design ✳ Otomasi ✳ Game development ✳ Prototipe ✳ Web design ✳ Otomasi ✳ Game development ✳ Prototipe ✳</div></div>
     <section id="services" class="services-section">
         <div class="container">

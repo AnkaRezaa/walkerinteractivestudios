@@ -2,7 +2,6 @@
 :root{--red:#ff3927;--line:#ffffff30;--ink:#101011;--paper:#f5f3ed;--display:Anton,Impact,'Arial Narrow',sans-serif}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{background:var(--ink);color:var(--paper);font:500 16px/1.6 Inter,Arial,sans-serif}
-body:has(dialog[open]){overflow:hidden}
 a,button{color:inherit;text-decoration:none;cursor:pointer}
 button,input,textarea{font:inherit;border:none;background:none}
 a,button{transition:color .25s,background .25s}
@@ -61,12 +60,25 @@ h3{font-size:clamp(23px,2vw,36px);letter-spacing:-.05em;line-height:1.14;margin:
 .filter-btn{padding:9px 16px;border:1px solid var(--line);border-radius:40px}
 input,textarea{display:block;width:100%;padding:14px 0;color:white;border-bottom:1px solid #555;margin-bottom:24px}
 footer{padding:32px 0;border-top:1px solid var(--line);font-size:14px}
-dialog{margin:auto;width:min(92vw,960px);background:#1b1b1c;color:white;border:0}
-dialog::backdrop{background:#000c}
-
-
-.modal-close{position:absolute;right:12px;top:12px;background:#111;color:white;border-radius:50%;width:40px;height:40px;font-size:24px;z-index:2}
-video{display:block;width:100%;max-height:80svh}
+#reel{
+    width:min(92%,1120px,max(320px,calc((100vh - 176px) * 16 / 9)));
+    width:min(92%,1120px,max(320px,calc((100svh - 176px) * 16 / 9)));
+    margin:0 auto;
+    padding:8px 0 32px;
+}
+.reel-heading,.reel-heading button{display:flex;align-items:center}
+.reel-heading{justify-content:space-between;margin-bottom:10px}
+.reel-heading h2{margin:0}
+.reel-heading button{gap:10px;min-height:44px;font-size:14px}
+.reel-heading button span{font-size:24px}
+#reel video{
+    background:black;
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:16/9;
+    object-fit:contain;
+}
 @media(max-width:960px){
  nav{display:none;position:absolute;top:100%;left:0;width:100%;background:#171718;padding:24px}
  nav.active{display:block;color:white}

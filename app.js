@@ -27,25 +27,31 @@ updateNavigation();
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const motion = () => window.gsap && !reduced.matches;
-function openDialog(dialog) {
-    dialog.showModal();
-    if (motion()) gsap.fromTo(dialog, {opacity:0, y:24}, {
-        opacity:1, y:0, duration:.4, ease:'power3.out', overwrite:true
-    });
-}
-document.querySelectorAll('dialog').forEach(dialog => {
-    dialog.querySelector('.modal-close').onclick = () => dialog.close();
-    dialog.onclick = event => {
-        if (event.target === dialog) dialog.close();
-    };
-});
 const reel = document.querySelector('#reel');
 const video = reel.querySelector('video');
-document.querySelector('#play').onclick = () => {
-    openDialog(reel);
-    video.play().catch(() => { /* Native controls remain available. */ });
-};
-reel.onclose = () => video.pause();
+const playButton = document.querySelector('#play');
+
+function setReelOpen(open) {
+    reel.hidden = !open;
+    playButton.setAttribute('aria-expanded', String(open));
+    window.ScrollTrigger?.refresh();
+    if (open) {
+        video.play().catch(() => { /* Native controls remain available. */ });
+        if (motion()) gsap.fromTo(reel, {opacity:0}, {opacity:1, duration:.3, overwrite:true});
+        video.focus({preventScroll:true});
+    } else {
+        video.pause();
+        playButton.focus({preventScroll:true});
+    }
+    (open ? reel : playButton).scrollIntoView({
+        block:'center', behavior:reduced.matches ? 'instant' : 'smooth'
+    });
+}
+playButton.onclick = () => setReelOpen(reel.hidden);
+reel.querySelector('button').onclick = () => setReelOpen(false);
+reel.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !document.fullscreenElement) setReelOpen(false);
+});
 
 if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
