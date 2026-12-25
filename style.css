@@ -24,6 +24,7 @@ nav,.contact-link,.actions,.btn{font-size:14px;font-weight:600}
 #hero{overflow:hidden;background:radial-gradient(ellipse at 75% 45%,#272324,transparent 58%),#101011}
 .stage{position:relative;display:flex;align-items:center;min-height:100svh;padding:120px 0 100px;isolation:isolate}
 .art{position:absolute;right:-6%;bottom:0;width:64%;height:calc(100% - 76px);z-index:-1;display:grid;place-items:center}
+.art .mask-defs{position:absolute;width:0;height:0;overflow:hidden}
 .art img{position:absolute;width:100%;height:100%;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(black 68%,transparent 99%)}
 .sun{position:absolute;width:min(88%,77svh);aspect-ratio:1;border-radius:50%;background:linear-gradient(150deg,#ff5431,#f21e12 55%,#630609);box-shadow:0 0 90px #fb321716;mask-image:repeating-linear-gradient(0deg,#000d 0 1px,black 1px 4px)}
 .cuts{position:absolute;inset:0;background:linear-gradient(transparent 72%,#101011 99%);pointer-events:none}
@@ -50,10 +51,18 @@ h2 span{color:var(--red)}
 .services-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 #services{background:var(--paper);color:var(--ink)}
 #services p{color:#505052}
-.service-card{border-top:2px solid;padding:32px 0;counter-increment:division}
-.service-card:before{content:'0' counter(division);float:right;font:18px monospace}
+.service-card{padding:0 0 24px;counter-increment:division}
 svg{width:32px}
-.card-icon svg{width:60px;color:#e62a18;margin-bottom:36px}
+.card-icon{position:relative;overflow:hidden;aspect-ratio:5/3;margin-bottom:14px;background:var(--ink);color:var(--red)}
+.card-icon .pattern{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:2}
+.card-icon svg:last-child{position:absolute;bottom:12px;left:12px;width:21px;color:var(--paper)}
+.card-icon.layers{background:var(--red);color:var(--ink)}
+.layers .pattern{fill:var(--red)}
+.card-icon.arcade{background:radial-gradient(#ffffff26 1px,transparent 1px) center/14px 14px,var(--ink)}
+.arcade .pattern{fill:var(--paper);stroke:none}
+.arcade .pattern rect:nth-child(4n){fill:var(--red)}
+.service-card h3{padding-right:36px;position:relative}
+.service-card h3:after{content:'0' counter(division);position:absolute;right:0;top:0;font:16px monospace}
 h3{font-size:clamp(23px,2vw,36px);letter-spacing:-.05em;line-height:1.14;margin:12px 0}
 .portfolio-filters{display:flex;gap:10px;flex-wrap:wrap}
 .portfolio-filters{margin-bottom:30px}
@@ -127,11 +136,8 @@ h1 span{overflow:clip}
 .ticker{overflow:hidden;background:var(--red);color:var(--ink);padding:16px 0}
 .ticker div{width:max-content;white-space:nowrap;font:400 clamp(26px,4vw,76px)/1.2 var(--display);text-transform:uppercase}
 .service-card{display:flex;flex-direction:column;position:relative}
-.service-card:before{position:absolute;right:0}
 .service-card p{flex:1}
 .service-card a,.demo a,.story a{display:inline-block;width:fit-content;margin-top:26px;border-bottom:2px solid var(--red);padding-bottom:4px;font-weight:700}
-.service-card svg{transition:transform .45s}
-.service-card:hover svg{transform:rotate(-10deg) scale(1.12)}
 #portfolio h2,#about h2,#contact h2{margin-top:24px}
 .demo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:6vw}
 .demo h3,.steps h3{font-size:clamp(28px,3vw,52px)}
@@ -186,7 +192,6 @@ small{font:600 13px monospace;text-transform:uppercase;letter-spacing:.1em}
 @media(max-width:740px){
  .ticker div{font-size:22px}
  .service-card{padding:16px 0}
- .card-icon svg{margin-bottom:8px;width:44px}
  .portfolio-filters{gap:6px}
  .filter-btn{letter-spacing:0}
  .brief{padding-top:105px}
