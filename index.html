@@ -3,78 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Walker Interactive - Perusahaan Teknologi, Web Development, dan Game Development Terdepan dengan Solusi Inovatif.">
-    <title>Walker Interactive | Tech, Web & Game Development</title>
+    <meta name="description" content="Walker Interactive adalah studio baru di Jakarta untuk website, otomasi, dan prototipe game. Coba demo dan susun brief proyekmu.">
+    <title>Walker Interactive | Studio Web, Otomasi & Game di Jakarta</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="STORAGE/WALKER INTERACTIVE.png">
 </head>
 <body>
-    <!-- Custom Cursor -->
-    <div class="custom-cursor" id="customCursor"></div>
-    <div class="cursor-follower" id="cursorFollower"></div>
-    <!-- Background Canvas untuk Efek Partikel Interaktif -->
-    <canvas id="particleCanvas"></canvas>
-
-    <!-- Header / Navigasi -->
     <header>
         <div class="container nav-container">
-            <a href="#" class="logo-img">
-                <img src="STORAGE/WALKER INTERACTIVE.png" alt="Walker Interactive Logo">
-            </a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
-            <nav id="navMenu">
-                <ul>
-                    <li><a href="#hero" class="nav-link active">Beranda</a></li>
-                    <li><a href="#services" class="nav-link">Divisi</a></li>
-                    <li><a href="#portfolio" class="nav-link">Portofolio</a></li>
-                    <li><a href="#about" class="nav-link">Tentang</a></li>
-                    <li><a href="#contact" class="nav-link">Kontak</a></li>
-                </ul>
-            </nav>
+            <a href="#hero" class="brand"><svg viewBox="0 0 56 32" aria-hidden="true"><path fill="currentColor" d="M0 1h11l10 20L31 1h11L27 31H16zm35 15L43 1h11L39 31H28z"/></svg>Walker<span>Interactive</span></a>
+            <nav id="navMenu"><ul>
+                <li><a href="#hero" class="nav-link active">Beranda</a></li>
+                <li><a href="#services" class="nav-link">Layanan</a></li>
+                <li><a href="#portfolio" class="nav-link">Walker Lab</a></li>
+                <li><a href="#about" class="nav-link">Studio</a></li>
+            </ul></nav>
+            <a class="contact-link" href="brief.html">Buat brief <span>&#8599;</span></a>
+            <button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
         </div>
+        <div class="progress"></div>
     </header>
-
-    <!-- Hero Section -->
-    <section id="hero" class="hero-section">
-        <video class="hero-video-bg" autoplay loop muted playsinline>
-            <source src="STORAGE/BUATKAN_AKU_VIDIO_TENTANG_PENG.mp4" type="video/mp4">
-        </video>
-        <div class="hero-video-overlay"></div>
-        <div class="container hero-content">
-            <div class="badge">EST. 2026</div>
-            <div class="hero-logo-wrapper">
-                <img src="STORAGE/WALKER INTERACTIVE.png" alt="Walker Interactive Logo" class="hero-logo-img">
+    <section id="hero">
+        <div class="container stage">
+            <div class="art" aria-hidden="true">
+                <div class="sun"></div>
+                <svg class="orbit" viewBox="0 0 500 500">
+                    <circle cx="250" cy="250" r="237" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1 9"/>
+                    <path d="M250 0v28M250 472v28M0 250h28M472 250h28" stroke="#ff4431" stroke-width="4"/>
+                </svg>
+                <img src="walker.svg" alt="">
+                <div class="cuts"></div>
             </div>
-            <h1>Walker <br><span class="highlight text-glitch" data-text="Interactive">Interactive</span></h1>
-            <p>Studio industri terintegrasi yang menyediakan solusi rekayasa perangkat lunak, teknologi modern, dan pengembangan game multiplatform kelas dunia.</p>
-            <div class="hero-buttons">
-                <a href="#portfolio" class="btn btn-primary">Lihat Proyek</a>
-                <a href="#contact" class="btn btn-secondary">Hubungi Kami</a>
+            <div class="intro">
+                <div class="label"><i></i> Studio web & game · Jakarta</div>
+                <h1><span><b>Walker</b></span> <span><b>Interactive<em>.</em></b></span></h1>
+                <p>Punya ide tapi belum tahu harus mulai dari mana? Kami bantu wujudkan versi pertamanya dalam bentuk website, otomasi, atau game yang bisa kamu coba.</p>
+                <div class="actions">
+                    <a class="btn" href="brief.html">Mulai proyek <span>&#8599;</span></a>
+                    <button id="play"><span>&#9654;</span> Video studio</button>
+                </div>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <span class="mouse">
-                <span class="wheel"></span>
-            </span>
+            <div class="baseline label"><a href="#services">&darr; &nbsp; Gulir ke bawah</a><span>Jakarta, ID &nbsp; / &nbsp; Est. 2026</span></div>
         </div>
     </section>
-
-    <!-- Divisi Section -->
+    <dialog id="reel" aria-label="Video studio">
+        <button class="modal-close" aria-label="Tutup video">&times;</button>
+        <video controls playsinline muted preload="none" src="STORAGE/BUATKAN_AKU_VIDIO_TENTANG_PENG.mp4"></video>
+    </dialog>
+    <div class="ticker" aria-hidden="true"><div>Web design ✳ Otomasi ✳ Game development ✳ Prototipe ✳ Web design ✳ Otomasi ✳ Game development ✳ Prototipe ✳</div></div>
     <section id="services" class="services-section">
         <div class="container">
             <div class="section-header reveal">
-                <h2>Divisi <span>Utama</span></h2>
-                <p>Tiga pilar keahlian kami yang mendorong inovasi tanpa batas.</p>
+                <h2>Apa yang ingin <span>kamu buat?</span></h2>
+                <p>Pilih satu kebutuhan untuk memulai brief. Kamu bisa mengubahnya nanti.</p>
             </div>
             <div class="services-grid">
                 <!-- Divisi 1: Teknologi -->
@@ -82,264 +69,96 @@
                     <div class="card-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
                     </div>
-                    <h3>Teknologi</h3>
-                    <p>Infrastruktur IT modern, integrasi AI, dan solusi cloud computing canggih untuk mengoptimalkan operasional bisnis Anda.</p>
+                    <h3>Otomasi</h3>
+                    <p>Pindahkan data dari formulir ke laporan tanpa menyalin ulang. Kita mulai dari tugas yang paling sering menyita waktumu.</p><a href="brief.html?type=tech">Otomatiskan tugas ↗</a>
                 </div>
                 <!-- Divisi 2: Web Dev -->
                 <div class="service-card reveal">
                     <div class="card-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="12" y1="2" x2="12" y2="22"></line></svg>
                     </div>
-                    <h3>Web Development</h3>
-                    <p>Pembuatan website interaktif berperforma tinggi dengan animasi memukau dan optimasi SEO kelas dunia.</p>
+                    <h3>Website</h3>
+                    <p>Kenalkan produkmu lewat halaman yang bisa dijelajahi, dari demo fitur sampai tombol pemesanan.</p><a href="brief.html?type=web">Rancang website ↗</a>
                 </div>
                 <!-- Divisi 3: Game Dev -->
                 <div class="service-card reveal">
                     <div class="card-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path></svg>
                     </div>
-                    <h3>Game Development</h3>
-                    <p>Pengembangan game multiplatform (PC, Mobile, Web) dengan gameplay adiktif dan grafis memukau.</p>
+                    <h3>Game</h3>
+                    <p>Uji satu mekanik permainan dengan level pendek. Cari tahu apa yang membuat pemain ingin mencoba lagi.</p><a href="brief.html?type=game">Buat prototipe game ↗</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Portofolio Section -->
-    <section id="portfolio" class="portfolio-section">
+    
+    <section id="portfolio">
         <div class="container">
             <div class="section-header reveal">
-                <h2>Proyek <span>Pilihan</span></h2>
-                <p>Eksplorasi karya terbaik kami dari berbagai platform digital.</p>
+                <div class="label"><i></i> Eksperimen internal</div>
+                <h2>Walker <span>Lab.</span></h2>
+                <p>Tiga eksperimen pendek. Pilih satu dan coba sendiri.</p>
             </div>
-            
-            <!-- Filter Kategori -->
-            <div class="portfolio-filters reveal">
-                <button class="filter-btn active" data-filter="all">Semua</button>
-                <button class="filter-btn" data-filter="tech">Teknologi</button>
-                <button class="filter-btn" data-filter="web">WebDev</button>
-                <button class="filter-btn" data-filter="game">Game</button>
+            <div class="portfolio-filters" role="group" aria-label="Pilih eksperimen">
+                <button class="filter-btn" aria-pressed="true" data-demo="web">01 / Web</button>
+                <button class="filter-btn" aria-pressed="false" data-demo="tech">02 / Otomasi</button>
+                <button class="filter-btn" aria-pressed="false" data-demo="game">03 / Game</button>
             </div>
-
-            <!-- Grid Portofolio -->
-            <div class="portfolio-grid" id="portfolioGrid">
-                <!-- Proyek 1: Tech -->
-                <div class="portfolio-item reveal" data-category="tech" data-id="1">
-                    <div class="portfolio-img-wrapper">
-                        <div class="placeholder-img tech-bg">AI Engine</div>
-                    </div>
-                    <div class="portfolio-info">
-                        <span class="category">Teknologi</span>
-                        <h3>NeuralCore AI v2.5</h3>
-                        <p>Pemrosesan bahasa alami untuk optimasi analitik enterprise.</p>
-                        <div class="tags">
-                            <span>Python</span><span>TensorFlow</span><span>Cloud API</span>
-                        </div>
-                        <button class="view-project-btn">Detail Proyek &rarr;</button>
-                    </div>
-                </div>
-                <!-- Proyek 2: Web -->
-                <div class="portfolio-item reveal" data-category="web" data-id="2">
-                    <div class="portfolio-img-wrapper">
-                        <div class="placeholder-img web-bg">Web Platform</div>
-                    </div>
-                    <div class="portfolio-info">
-                        <span class="category">Web Development</span>
-                        <h3>E-Commerce Glassmorphism</h3>
-                        <p>Platform belanja modern dengan antarmuka 3D yang halus.</p>
-                        <div class="tags">
-                            <span>Next.js</span><span>Three.js</span><span>Vanilla CSS</span>
-                        </div>
-                        <button class="view-project-btn">Detail Proyek &rarr;</button>
-                    </div>
-                </div>
-                <!-- Proyek 3: Game -->
-                <div class="portfolio-item reveal" data-category="game" data-id="3">
-                    <div class="portfolio-img-wrapper">
-                        <div class="placeholder-img game-bg">Rogue Run</div>
-                    </div>
-                    <div class="portfolio-info">
-                        <span class="category">Game Development</span>
-                        <h3>Rogue Run: Cyberpunk</h3>
-                        <p>Game platformer aksi cepat bertema distopia cyberpunk.</p>
-                        <div class="tags">
-                            <span>Unity 3D</span><span>C#</span><span>WebGL</span>
-                        </div>
-                        <button class="view-project-btn">Detail Proyek &rarr;</button>
-                    </div>
-                </div>
-                <!-- Proyek 4: Game -->
-                <div class="portfolio-item reveal" data-category="game" data-id="4">
-                    <div class="portfolio-img-wrapper">
-                        <div class="placeholder-img game-bg-2">Shadow Bound</div>
-                    </div>
-                    <div class="portfolio-info">
-                        <span class="category">Game Development</span>
-                        <h3>Shadow Bound</h3>
-                        <p>RPG taktis multipemain berbasis giliran dengan visual 2.5D.</p>
-                        <div class="tags">
-                            <span>Unreal Engine</span><span>C++</span><span>Steam API</span>
-                        </div>
-                        <button class="view-project-btn">Detail Proyek &rarr;</button>
-                    </div>
-                </div>
-            </div>
+            <article class="demo" id="web">
+                <div class="screen poster"><small>Jakarta &nbsp; // &nbsp; 2026</small><strong>Orbit</strong><small>Festival desain digital</small></div>
+                <div><h3>Satu festival, tiga suasana.</h3><p>Ganti warna dan tipografi untuk melihat bagaimana karakter sebuah acara bisa berubah.</p>
+                <div class="themes"><button aria-pressed="true">Surya</button><button aria-pressed="false">Laut</button><button aria-pressed="false">Neon</button></div>
+                <a href="brief.html?type=web">Rancang website acara ↗</a></div>
+            </article>
+            <article class="demo" id="tech" hidden>
+                <div class="screen receipt"><small>Simulasi pesanan</small><strong id="orders">24</strong><span id="total"></span><div class="bars"></div></div>
+                <div><h3>Dari pesanan ke laporan.</h3><p>Setiap pesanan bernilai Rp75.000. Geser jumlahnya untuk menghitung omzet dan kebutuhan stok secara otomatis.</p>
+                <label for="qty">Pesanan per hari</label><input id="qty" type="range" min="1" max="100" value="24">
+                <a href="brief.html?type=tech">Bahas alur kerjamu ↗</a></div>
+            </article>
+            <article class="demo" id="game" hidden>
+                <div class="screen arena"><button id="target" aria-label="Tangkap target" hidden></button><strong id="scoreboard">Signal</strong></div>
+                <div><h3>Tangkap sinyal.</h3><p>Tekan lingkaran merah lima kali secepat mungkin. Setiap sentuhan memindahkannya ke tempat baru.</p>
+                <p id="score" role="status"></p><button class="btn" id="start">Mulai bermain</button>
+                <a href="brief.html?type=game">Kembangkan ide game ↗</a></div>
+            </article>
         </div>
     </section>
-
-    <!-- Mitra / Klien Section -->
-    <section class="clients-section">
-        <div class="container">
-            <div class="clients-slider">
-                <div class="client-logo">TECHCORP</div>
-                <div class="client-logo">NEXUS MEDIA</div>
-                <div class="client-logo">GAMESTUDIO</div>
-                <div class="client-logo">APPLABS</div>
-                <div class="client-logo">OCTANEDEV</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tentang Perusahaan -->
-    <section id="about" class="about-section">
+    <section id="about">
         <div class="container about-grid">
-            <div class="about-text reveal">
-                <div class="section-header align-left">
-                    <h2>Profil <span>Studio</span></h2>
-                </div>
-                <p><strong>Walker Interactive</strong> adalah studio industri terintegrasi yang berdedikasi dalam penyediaan solusi <strong>Teknologi</strong>, <strong>Software Engineering (SWE)</strong>, <strong>Web Development</strong>, dan <strong>Game Development</strong> berskala profesional.</p>
-                <p>Sebagai mitra rekayasa perangkat lunak, kami menggabungkan keahlian komputasi awan, kecerdasan buatan, arsitektur kode berskala besar, serta pengembangan game interaktif untuk menciptakan ekosistem digital yang kokoh, responsif, dan bernilai estetika tinggi.</p>
-                
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <span class="stat-number" data-target="50">0</span><span class="stat-plus">+</span>
-                        <p>Proyek Selesai</p>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number" data-target="12">0</span><span class="stat-plus">M+</span>
-                        <p>Pengguna Game</p>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number" data-target="99">0</span><span class="stat-plus">%</span>
-                        <p>Kepuasan Klien</p>
-                    </div>
-                </div>
+            <div class="story">
+                <div class="label"><i></i> Jakarta · Est. 2026</div>
+                <h2>Studio baru.<br><span>Mulai kecil.</span></h2>
+                <p>Walker Interactive baru memulai perjalanan di Jakarta. Kami ingin bekerja langsung dengan pendiri bisnis dan kreator untuk menguji ide sebelum membangun produk lengkap.</p>
+                <a href="#contact">Kenalan dengan kami ↓</a>
             </div>
-            <div class="about-visual reveal">
-                <div class="banner-wrapper">
-                    <img src="STORAGE/walker interactive-banner.png" alt="Walker Interactive Banner" class="about-banner">
-                </div>
+            <div class="steps">
+                <article><small>01 / Diskusi</small><h3>Temukan satu masalah.</h3><p>Ceritakan siapa penggunanya dan bagian yang masih menyulitkan mereka. Sketsa kasar sudah cukup untuk memulai.</p></article>
+                <article><small>02 / Prototipe</small><h3>Coba alur utamanya.</h3><p>Kita pilih satu hal untuk diuji, seperti memesan produk atau menyelesaikan level pertama.</p></article>
+                <article><small>03 / Evaluasi</small><h3>Tentukan langkah berikutnya.</h3><p>Dari hasil uji coba, kita putuskan fitur yang perlu diperbaiki, diluncurkan, atau ditunda.</p></article>
             </div>
         </div>
     </section>
-
-    <!-- Kontak Section -->
-    <section id="contact" class="contact-section">
+    <section id="contact">
         <div class="container">
-            <div class="section-header reveal">
-                <h2>Mulai <span>Kolaborasi</span></h2>
-                <p>Diskusikan proyek impian Anda bersama tim ahli kami.</p>
-            </div>
-            
-            <div class="contact-grid">
-                <div class="contact-info reveal">
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        </div>
-                        <div>
-                            <h4>Telepon</h4>
-                            <p>+62 (21) 555-0199</p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        </div>
-                        <div>
-                            <h4>Email</h4>
-                            <p>hello@walkerinteractive.com</p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        </div>
-                        <div>
-                            <h4>Lokasi</h4>
-                            <p>Jakarta, Indonesia</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="contact-form-wrapper reveal">
-                    <form id="interactiveContactForm" class="contact-form">
-                        <div class="form-group">
-                            <label for="name">Nama Lengkap</label>
-                            <input type="text" id="name" required placeholder="Masukkan nama Anda">
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Alamat Email</label>
-                            <input type="email" id="email" required placeholder="Masukkan email Anda">
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Pesan Anda</label>
-                            <textarea id="message" rows="5" required placeholder="Apa yang bisa kami bantu?"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Kirim Pesan</button>
-                    </form>
-                    <div id="formFeedback" class="form-feedback hidden"></div>
-                </div>
-            </div>
+            <div class="label">Kontak / Walker Interactive</div>
+            <h2>Idemu masih kasar?<br>Pas untuk dimulai.</h2>
+            <div class="actions"><a class="btn" href="brief.html">Susun brief proyek ↗</a>
+            <a href="mailto:hello@walkerinteractive.com">hello@walkerinteractive.com</a></div>
         </div>
     </section>
-
-    <!-- Modal Portofolio Detail -->
-    <div id="projectModal" class="modal-wrapper">
-        <div class="modal-content">
-            <button class="modal-close" id="modalClose">&times;</button>
-            <div class="modal-body-grid">
-                <div class="modal-visual" id="modalVisual">
-                    <!-- Dinamis via JS -->
-                </div>
-                <div class="modal-info">
-                    <span class="modal-cat" id="modalCategory">KATEGORI</span>
-                    <h3 id="modalTitle">Judul Proyek</h3>
-                    <p id="modalDesc">Deskripsi proyek yang mendetail...</p>
-                    
-                    <div class="project-details-meta">
-                        <div>
-                            <strong>Klien:</strong>
-                            <span id="modalClient">Nama Klien</span>
-                        </div>
-                        <div>
-                            <strong>Tahun:</strong>
-                            <span id="modalYear">2026</span>
-                        </div>
-                    </div>
-
-                    <div class="modal-tech-tags" id="modalTechTags">
-                        <!-- Dinamis via JS -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
     <!-- Footer -->
     <footer>
         <div class="container footer-content">
             <p>&copy; 2026 Walker Interactive. Hak Cipta Dilindungi.</p>
-            <div class="footer-links">
-                <a href="#">Privasi</a>
-                <a href="#">Ketentuan</a>
-                <a href="#">Karir</a>
-            </div>
+            <a href="#hero">Kembali ke atas &uarr;</a>
         </div>
     </footer>
 
     <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

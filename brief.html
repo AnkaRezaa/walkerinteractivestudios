@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Walker Interactive adalah studio baru di Jakarta untuk website, otomasi, dan prototipe game. Coba demo dan susun brief proyekmu.">
+    <title>Susun brief proyek | Walker Interactive</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="STORAGE/WALKER INTERACTIVE.png">
+</head>
+<body>
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="brand"><svg viewBox="0 0 56 32" aria-hidden="true"><path fill="currentColor" d="M0 1h11l10 20L31 1h11L27 31H16zm35 15L43 1h11L39 31H28z"/></svg>Walker<span>Interactive</span></a>
+            <a href="index.html#services">← Kembali</a>
+        </div>
+    </header>
+    <main class="container brief">
+        <div class="label"><i></i> Walker Interactive / Brief proyek</div>
+        <h1>Mulai dari <em>ide.</em></h1>
+        <p>Isi yang sudah kamu tahu. Kamu bisa meninjau dan mengubah brief sebelum mengirimnya.</p>
+        <form id="builder">
+            <fieldset>
+                <legend>01 / Apa yang ingin kamu buat?</legend>
+                <div class="choices">
+                    <label><input type="radio" name="kind" value="web">Website</label>
+                    <label><input type="radio" name="kind" value="tech">Otomasi</label>
+                    <label><input type="radio" name="kind" value="game">Game</label>
+                    <label><input type="radio" name="kind" value="other" checked>Masih mencari</label>
+                </div>
+            </fieldset>
+            <label for="idea" id="question">02 / Siapa yang ingin kamu bantu?</label>
+            <textarea id="idea" rows="4" maxlength="700" required></textarea>
+            <label for="time">03 / Kapan ingin mulai?</label>
+            <select id="time"><option>Masih fleksibel</option><option>Secepatnya</option><option>Bulan depan</option><option>Dalam 3 bulan</option></select>
+            <button class="btn">Tinjau brief ↗</button>
+        </form>
+        <div class="summary" hidden>
+            <h3>Brief proyekmu</h3>
+            <p id="preview"></p>
+            <p>Kirim lewat aplikasi email pilihanmu atau salin brief untuk dibagikan ke <a href="mailto:hello@walkerinteractive.com">hello@walkerinteractive.com</a>.</p>
+            <div class="actions">
+                <a class="btn" id="send">Buka email ↗</a>
+                <button id="copy">Salin brief</button>
+                <button id="edit">Ubah jawaban</button>
+            </div>
+            <p id="notice" role="status"></p>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="brief.js"></script>
+</body>
+</html>
